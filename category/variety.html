@@ -228,6 +228,173 @@
                 border-radius: 14px;
             }
         }
+
+        /* ---------- 双源角标 ---------- */
+        .dual-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            z-index: 2;
+            font-size: 11px;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 999px;
+            padding: 2px 9px;
+            line-height: 1.5;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+        }
+
+        .resource-card {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* ---------- 网盘选择弹窗 ---------- */
+        .dl-modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1100;
+            background-color: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .dl-modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .dl-modal-card {
+            width: 100%;
+            max-width: 420px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            padding: 26px 24px 24px;
+            box-sizing: border-box;
+            position: relative;
+            transform: translateY(16px) scale(0.97);
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dl-modal-overlay.active .dl-modal-card {
+            transform: translateY(0) scale(1);
+        }
+
+        .dl-modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 26px;
+            color: #94a3b8;
+            cursor: pointer;
+            line-height: 1;
+            padding: 4px;
+        }
+
+        .dl-modal-close:hover {
+            color: var(--text-color);
+        }
+
+        .dl-modal-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-color);
+            line-height: 1.5;
+            margin: 0 28px 6px 0;
+            word-break: break-word;
+        }
+
+        .dl-modal-sub {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        .dl-link-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .dl-link-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 15px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            text-decoration: none;
+            transition: transform 0.15s, border-color 0.15s, background-color 0.15s;
+            box-sizing: border-box;
+        }
+
+        .dl-link-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary, #b77f4f);
+            background: rgba(183, 127, 79, 0.06);
+        }
+
+        .dl-link-icon {
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .dl-link-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .dl-link-name {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .dl-link-desc {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .dl-link-arrow {
+            margin-left: auto;
+            color: #94a3b8;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 600px) {
+            .dl-modal-overlay {
+                align-items: flex-end;
+                padding: 0;
+            }
+
+            .dl-modal-card {
+                max-width: 100%;
+                border-radius: 24px 24px 0 0;
+                padding: 24px 20px 30px;
+                transform: translateY(100%);
+            }
+
+            .dl-modal-overlay.active .dl-modal-card {
+                transform: translateY(0);
+            }
+        }
     </style>
 </head>
 
@@ -255,6 +422,16 @@
         <div class="resource-grid" id="bbsList"></div>
         <div class="loading-trigger" id="loadingTrigger">🔍 正在加载更多资源...</div>
     </main>
+
+    <!-- 网盘选择弹窗 -->
+    <div class="dl-modal-overlay" id="dlModal" role="dialog" aria-modal="true">
+        <div class="dl-modal-card">
+            <button class="dl-modal-close" id="dlModalClose" aria-label="关闭">&times;</button>
+            <h3 class="dl-modal-title" id="dlModalTitle"></h3>
+            <p class="dl-modal-sub">选择下方网盘开始下载（解压密码：8023）</p>
+            <div class="dl-link-list" id="dlModalList"></div>
+        </div>
+    </div>
 
     <script src="../js/theme.js"></script>
     <script src="../js/variety_data.js"></script>
@@ -335,10 +512,14 @@
                 }
 
                 let html = '';
-                pageData.forEach((item) => {
+                pageData.forEach((item, idx) => {
+                    const globalIndex = start + idx;
+                    const hasSecond = !!(item.link2 && item.link2.trim());
+                    const badge = hasSecond ? '<span class="dual-badge" title="支持双网盘下载">双源</span>' : '';
                     html += `
-                    <a href="${item.link}" class="resource-card" target="_blank" title="点击直接开启网盘下载">
+                    <div class="resource-card" role="button" tabindex="0" data-index="${globalIndex}" title="点击选择网盘下载">
                         <div class="resource-cover-wrap">
+                            ${badge}
                             ${getCoverMarkup(item)}
                         </div>
                         <div class="resource-content">
@@ -347,7 +528,7 @@
                                 <span class="resource-year">${escapeHtml(getYearLabel(item))}</span>
                             </div>
                         </div>
-                    </a>
+                    </div>
                 `;
                 });
 
@@ -386,6 +567,78 @@
                     currentPage++;
                     renderBbsPage(currentPage, true);
                 }
+            });
+
+            // ---------- 网盘选择弹窗 ----------
+            const dlModal = document.getElementById('dlModal');
+            const dlModalTitle = document.getElementById('dlModalTitle');
+            const dlModalList = document.getElementById('dlModalList');
+            const dlModalClose = document.getElementById('dlModalClose');
+
+            function openDlModal(item) {
+                dlModalTitle.textContent = item.title;
+                dlModalList.innerHTML = '';
+
+                const links = [];
+                if (item.link2 && item.link2.trim()) {
+                    links.push({ url: item.link2.trim(), icon: '🦆', name: '光鸭网盘', desc: '备用高速通道' });
+                }
+                if (item.link && item.link.trim()) {
+                    links.push({ url: item.link.trim(), icon: '📦', name: '百度网盘', desc: '现有资源通道' });
+                }
+
+                if (links.length === 0) {
+                    dlModalList.innerHTML = '<div style="text-align:center;padding:16px;color:#94a3b8;">暂无可下载链接 🥲</div>';
+                }
+
+                links.forEach(link => {
+                    const a = document.createElement('a');
+                    a.className = 'dl-link-btn';
+                    a.href = link.url;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.innerHTML = `
+                        <span class="dl-link-icon">${link.icon}</span>
+                        <span class="dl-link-meta">
+                            <span class="dl-link-name">${link.name}</span>
+                            <span class="dl-link-desc">${link.desc}</span>
+                        </span>
+                        <span class="dl-link-arrow">➜</span>
+                    `;
+                    dlModalList.appendChild(a);
+                });
+
+                dlModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeDlModal() {
+                dlModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            bbsList.addEventListener('click', (e) => {
+                const card = e.target.closest('.resource-card');
+                if (!card) return;
+                const item = filteredData[Number(card.dataset.index)];
+                if (item) openDlModal(item);
+            });
+
+            bbsList.addEventListener('keydown', (e) => {
+                if (e.key !== 'Enter' && e.key !== ' ') return;
+                const card = e.target.closest('.resource-card');
+                if (!card) return;
+                e.preventDefault();
+                const item = filteredData[Number(card.dataset.index)];
+                if (item) openDlModal(item);
+            });
+
+            dlModalClose.addEventListener('click', closeDlModal);
+            dlModal.addEventListener('click', (e) => {
+                if (e.target === dlModal) closeDlModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && dlModal.classList.contains('active')) closeDlModal();
             });
 
             searchInput.addEventListener('input', searchResources);

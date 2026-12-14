@@ -1,5 +1,6 @@
 // 综艺集锦资源数据库
 const varietyDatabase = [
+    { title: "爱小声2022（全季）", year: "2022", link: "https://pan.baidu.com/s/1CWJ38QGuWyEgoztDMII7HQ?pwd=8023", link2: "https://www.guangyapan.com/s/1979496196544856129_amyut_Ktd3Ne680O", cover: "https://p2.music.126.net/E6OQSsKIvJnFnqoQe3oVEg==/109951168067704563.jpg?param=350y350" },
     { title: "音你而来 第1季（全季）", year: "2025", link: "https://pan.baidu.com/s/1riQm8-yfRq10KIRSISb2CQ?pwd=8023", cover: "https://img1.kuwo.cn/star/albumcover/300/s3s33/74/1645411317.jpg" },
     { title: "音你而来 第3季（全季）", year: "2026", link: "https://pan.baidu.com/s/1NgQeLZqNw1HQHHpNmoyZpg?pwd=8023", cover: "https://img1.kuwo.cn/star/albumcover/300/s4s31/59/3336212017.jpg" },
     { title: "国乐无双（全季）", year: "2026", link: "https://pan.baidu.com/s/1JmSGpMOuPzBV8LHMNmJUIw?pwd=8023", cover: "https://star.kuwo.cn/star/starheads/500/s4s0/71/592385441.jpg" },

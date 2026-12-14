@@ -2,7 +2,16 @@
 // 数据格式： { title: "名称", link: "网盘完整链接", category: "华语区" }
 // 💡 提示：链接必须包含 http:// 或 https:// 开头。
 
-const ostDatabase = [    { title: "2026.11 - 今天是太阳雨 OST", link: "https://pan.baidu.com/s/1SRbEMx_zw-ZuRmM8Tjzd9A?pwd=8023", link2: "https://www.guangyapan.com/s/1974434746757931036_amyut_Ktd3Ne680O" },
+const ostDatabase = [
+    { title: "2021.05 - 生活家 影视原声带 [24-48]", link: "https://pan.baidu.com/s/111AGSJDl7nBGRvj2Ts9lYA?pwd=8023", link2: "https://www.guangyapan.com/s/1979394787564388406_amyut_Ktd3Ne680O" },
+    { title: "2021.11 - 不惑之旅 电视剧原声大碟 [24-48]", link: "https://pan.baidu.com/s/1KNj4TexKfJCkJzJRZagMqg?pwd=8023", link2: "https://www.guangyapan.com/s/1979394791108587534_amyut_Ktd3Ne680O" },
+    { title: "2021.12 - 电视剧《输赢》原声大碟", link: "https://pan.baidu.com/s/1yz_Ce34R1M8CYD5vZK3-dg?pwd=8023", link2: "https://www.guangyapan.com/s/1979394794774388779_amyut_Ktd3Ne680O" },
+    { title: "2022.08 - 消失的孩子 影视原声大碟 [24-48]", link: "https://pan.baidu.com/s/1_KdaUJ8-08lNT2-jZ96RFw?pwd=8023", link2: "https://www.guangyapan.com/s/1979394798549282889_amyut_Ktd3Ne680O" },
+    { title: "2023.01 - 纵有疾风起 电视剧原声大碟 [24-48]", link: "https://pan.baidu.com/s/1pXTQu_yLroddtpszi4bnXg?pwd=8023", link2: "https://www.guangyapan.com/s/1979394802185748489_amyut_Ktd3Ne680O" },
+    { title: "2023.12 - 画眉 电视剧影视原声带 [24-48]", link: "https://pan.baidu.com/s/1jSQVsKniogZkLyniIAXreQ?pwd=8023", link2: "https://www.guangyapan.com/s/1979394805855760461_amyut_Ktd3Ne680O" },
+    { title: "2025.07 - 在你不知道的时间里 [24-48]", link: "https://pan.baidu.com/s/1Gp5U3tLuhEIdTH6B_HYJpA?pwd=8023", link2: "https://www.guangyapan.com/s/1979394809504788573_amyut_Ktd3Ne680O" },
+    { title: "2025.10 - 毕正明的证明 电影原声专辑 [24-48]", link: "https://pan.baidu.com/s/127fA_b7k6yJpMZZaQXbiQg?pwd=8023", link2: "https://www.guangyapan.com/s/1979394813229334609_amyut_Ktd3Ne680O" },
+    { title: "2026.10 - Fool in Love OST", link: "https://pan.baidu.com/s/1PDDESlbpRsw-dR252dY9qQ?pwd=8023", link2: "https://www.guangyapan.com/s/1979394816802893832_amyut_Ktd3Ne680O" },    { title: "2026.11 - 今天是太阳雨 OST", link: "https://pan.baidu.com/s/1SRbEMx_zw-ZuRmM8Tjzd9A?pwd=8023", link2: "https://www.guangyapan.com/s/1974434746757931036_amyut_Ktd3Ne680O" },
     { title: "2026.11 - Grand Theft Auto VI：The Album", link: "https://pan.baidu.com/netdisk/share?surl=RNcTPlHAAI47Vjwq0mAYIg?pwd=8023", link2: "https://www.guangyapan.com/s/1975844259982028876_amyut_Ktd3Ne680O" },
     { title: "2023 一路朝阳 影视原声带", link: "https://pan.baidu.com/s/14djjaVNr2GXzvR99qvMpsw?pwd=8023" },
     { title: "2026.10 - 美人余 影视原声带 [24-48]", link: "https://pan.baidu.com/s/1LKAQX28vnfrD3bVNqLCMUg?pwd=8023", link2: "https://www.guangyapan.com/s/1975408440393420871_amyut_Ktd3Ne680O" },
