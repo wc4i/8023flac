@@ -293,7 +293,7 @@
     <div class="dl-modal-card">
         <button class="dl-modal-close" id="dlModalClose" aria-label="关闭">&times;</button>
         <h3 class="dl-modal-title" id="dlModalTitle"></h3>
-        <p class="dl-modal-sub">选择下方网盘开始下载（解压密码：8023）</p>
+        <p class="dl-modal-sub">选择下方网盘转存（解压密码：8023）</p>
         <div class="dl-link-list" id="dlModalList"></div>
     </div>
 </div>
@@ -399,10 +399,10 @@
 
             const links = [];
             if (item.link2 && item.link2.trim()) {
-                links.push({ url: item.link2.trim(), icon: '🦆', name: '光鸭网盘', desc: '备用高速通道' });
+                links.push({ url: item.link2.trim(), icon: '🦆', name: '光鸭网盘', desc: '整理版备份 · 信息规整，优先推荐' });
             }
             if (item.link && item.link.trim()) {
-                links.push({ url: item.link.trim(), icon: '📦', name: '百度网盘', desc: '现有资源通道' });
+                links.push({ url: item.link.trim(), icon: '📦', name: '百度网盘', desc: '早期备份 · 音源一致，备用通道' });
             }
 
             if (links.length === 0) {

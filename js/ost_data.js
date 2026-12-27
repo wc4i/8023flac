@@ -3,6 +3,10 @@
 // 💡 提示：链接必须包含 http:// 或 https:// 开头。
 
 const ostDatabase = [
+    { title: "2026.05 - 阳光女子合唱团 电影原声带", link: "https://pan.baidu.com/s/1GDetyH3xs1Ujeuy-KKqO8w?pwd=8023", link2: "https://www.guangyapan.com/s/1984223375909888018_amyut_Ktd3Ne680O" },
+    { title: "2025.12 - 狙击蝴蝶 电视剧原声带", link: "https://pan.baidu.com/s/18WqxvfaE38-yppuGPZEIog?pwd=8023", link2: "https://www.guangyapan.com/s/1984223378858479666_amyut_Ktd3Ne680O" },
+    { title: "2025.10 - 许我耀眼 影视原声带", link: "https://pan.baidu.com/s/1xra7-tcv0BGm2SjMFnApZw?pwd=8023", link2: "https://www.guangyapan.com/s/1984223385036697630_amyut_Ktd3Ne680O" },
+    { title: "2021.10 - 比悲伤更悲伤的故事 影集版原声带", link: "https://pan.baidu.com/s/168ZoLvS_YQF4CSpHpfB-sg?pwd=8023", link2: "https://www.guangyapan.com/s/1984223381945479197_amyut_Ktd3Ne680O" },
     { title: "2022.09 - 亲爱的生命 电视原声带", link: "https://pan.baidu.com/s/1gA82f9SJxZENgherJAaYig?pwd=8023", link2: "https://www.guangyapan.com/s/1982030356157784074_amyut_Ktd3Ne680O" },
     { title: "2018.03 - 斗破苍穹 动画第一季原声带", link: "https://pan.baidu.com/s/1BR9Sawa6y5SpK77LN-EpIw?pwd=8023", link2: "https://www.guangyapan.com/s/1979500233545629794_amyut_Ktd3Ne680O" },
     { title: "2026.11 - 回信 影视剧音乐原声专辑", link: "https://pan.baidu.com/s/1r0okZ9XfVcDFe4D_KWeLFg?pwd=8023", link2: "https://www.guangyapan.com/s/1979500234594267202_amyut_Ktd3Ne680O" },
