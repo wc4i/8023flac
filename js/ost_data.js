@@ -3,6 +3,12 @@
 // 💡 提示：链接必须包含 http:// 或 https:// 开头。
 
 const ostDatabase = [
+    { title: "2026.12 - 古乐风华录 影视原声专辑 [24-48]", link: "https://pan.baidu.com/s/1iUV_t1lFQjKIGyJXSSQ3JA?pwd=8023", link2: "https://www.guangyapan.com/s/1984565382679408688_amyut_Ktd3Ne680O" },
+    { title: "2026.11 - 十万狂花入梦来 影视原声大碟 [24-48]", link: "https://pan.baidu.com/s/1mA_dsquHM2IvfXxswvx8kA?pwd=8023", link2: "https://www.guangyapan.com/s/1984565379831472214_amyut_Ktd3Ne680O" },
+    { title: "2026.11 - 八仙！ 电影原声专辑 [24-48]", link: "https://pan.baidu.com/s/1SGKgMkUaiOi3NDqgp6KyBw?pwd=8023", link2: "https://www.guangyapan.com/s/1984565373854605352_amyut_Ktd3Ne680O" },
+    { title: "2026.06 - 问心2 原声OST大碟 [24-48]", link: "https://pan.baidu.com/s/146ZO21F23EjpgGm_yEhOug?pwd=8023", link2: "https://www.guangyapan.com/s/1984565388450758708_amyut_Ktd3Ne680O" },
+    { title: "2026.02 - 同脉 · 百年守护 [24-48]", link: "https://pan.baidu.com/s/1nAWiZNg_SscQ6QXWbDDWRQ?pwd=8023", link2: "https://www.guangyapan.com/s/1984565376916418641_amyut_Ktd3Ne680O" },
+    { title: "2023.11 - 风起西州 电视剧原声大碟 [24-48]", link: "https://pan.baidu.com/s/1CDUWkItNCcq22Gaz4hP3bA?pwd=8023", link2: "https://www.guangyapan.com/s/1984565385539915797_amyut_Ktd3Ne680O" },
     { title: "2026.05 - 阳光女子合唱团 电影原声带", link: "https://pan.baidu.com/s/1GDetyH3xs1Ujeuy-KKqO8w?pwd=8023", link2: "https://www.guangyapan.com/s/1984223375909888018_amyut_Ktd3Ne680O" },
     { title: "2025.12 - 狙击蝴蝶 电视剧原声带", link: "https://pan.baidu.com/s/18WqxvfaE38-yppuGPZEIog?pwd=8023", link2: "https://www.guangyapan.com/s/1984223378858479666_amyut_Ktd3Ne680O" },
     { title: "2025.10 - 许我耀眼 影视原声带", link: "https://pan.baidu.com/s/1xra7-tcv0BGm2SjMFnApZw?pwd=8023", link2: "https://www.guangyapan.com/s/1984223385036697630_amyut_Ktd3Ne680O" },
